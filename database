@@ -1,1 +1,35 @@
 -- Script inicial do banco de dados InfoSaúde
+
+CREATE TABLE Users (
+    Id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nome        TEXT NOT NULL,
+    Email       TEXT NOT NULL,
+    SenhaHash   TEXT NOT NULL,
+    CriadoEm    TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IX_Users_Email ON Users (Email);
+
+CREATE TABLE ClinicalInfos (
+    Id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserId                      INTEGER NOT NULL,
+    NomeCompleto                TEXT NOT NULL,
+    DataNascimento              TEXT NOT NULL,
+    TipoSanguineo               TEXT NOT NULL,
+    Alergias                    TEXT NULL,
+    DoencasPreExistentes        TEXT NULL,
+    MedicamentosEmUso           TEXT NULL,
+    ContatoEmergenciaNome       TEXT NOT NULL,
+    ContatoEmergenciaTelefone   TEXT NOT NULL,
+    Observacoes                 TEXT NULL,
+    TokenPublico                TEXT NOT NULL,
+    SenhaPublicaHash            TEXT NULL,
+    FalhasAcesso                INTEGER NOT NULL DEFAULT 0,
+    BloqueadoAte                TEXT NULL,
+    AtualizadoEm                TEXT NOT NULL,
+    FOREIGN KEY (UserId) REFERENCES Users (Id) ON DELETE CASCADE
+);
+CREATE UNIQUE INDEX IX_ClinicalInfos_UserId ON ClinicalInfos (UserId);
+CREATE UNIQUE INDEX IX_ClinicalInfos_TokenPublico ON ClinicalInfos (TokenPublico);
+
+
+
